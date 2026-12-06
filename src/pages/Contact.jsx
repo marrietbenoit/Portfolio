@@ -4,22 +4,33 @@ import Icon from "../components/Icon"
 export default function Contact({ lang }) {
   const fr = lang === "fr"
   const [status, setStatus] = useState("")
-  const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim()
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+  const isConfigured = Boolean(accessKey && accessKey !== "your-web3forms-access-key")
   const sending = useRef(false)
-  // Send only when a real contact service has been configured.
   async function sendMessage(event) {
     event.preventDefault()
     const form = event.currentTarget
-    if (!endpoint || sending.current || !form.reportValidity()) return
+    if (!isConfigured || sending.current || !form.reportValidity()) return
+
+    const data = new FormData(form)
+    // Keep the honeypot outside the visible form and reject it when filled.
+    if (data.has("botcheck")) {
+      setStatus("error")
+      return
+    }
+
+    data.set("access_key", accessKey)
     sending.current = true
     setStatus("sending")
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: new FormData(form),
+        body: data,
         headers: { Accept: "application/json" },
       })
-      if (!response.ok) throw new Error("Send failed")
+      if (!response.ok || (await response.json())?.success !== true) {
+        throw new Error("Web3Forms did not confirm submission")
+      }
       form.reset()
       setStatus("success")
     } catch {
@@ -87,7 +98,8 @@ export default function Contact({ lang }) {
           <label>
             Message *<textarea name="message" rows="6" required />
           </label>
-          {!endpoint && (
+          <input type="checkbox" name="botcheck" hidden tabIndex={-1} />
+          {!isConfigured && (
             <p>
               {fr
                 ? "Formulaire en attente de configuration. Contactez-moi directement par email."
@@ -97,7 +109,7 @@ export default function Contact({ lang }) {
           <button
             type="submit"
             className="button primary"
-            disabled={!endpoint || status === "sending"}
+            disabled={!isConfigured || status === "sending"}
           >
             {fr ? "Envoyer mon message" : "Send message"}
           </button>

@@ -43,14 +43,17 @@ The canonical URL and Open Graph URL point to the approved entry page. The socia
 
 ## Contact form
 
-The submit button stays disabled when there is no endpoint. The page provides an email link in both languages.
+The form sends the name, email, subject and message to Web3Forms. The submit button stays disabled when the access key is missing or still set to the placeholder. The email link is available in both languages.
 
-1. After approval, create and verify a form in Formspree or a compatible service. Confirm the recipient and copy the public HTTPS submission endpoint for that form.
-2. Create `.env.local` and set `VITE_CONTACT_ENDPOINT` to that public endpoint. Restart the dev server or rebuild the preview. Vite embeds this value in client-side JavaScript, so keep API secrets and credentials out of all `VITE_*` variables.
-3. For Pages, set `VITE_CONTACT_ENDPOINT` as a GitHub Actions repository variable and rebuild through the workflow. With no variable set, the deployed form keeps the email fallback.
-4. After approval to send an actual test message, verify receipt and check the loading, success and error states in both languages.
+1. Copy `.env.example` to `.env.local`. Replace `your-web3forms-access-key` with the access key for **Portfolio – Contact** in `VITE_WEB3FORMS_ACCESS_KEY`. Restart Vite or rebuild the preview. Keep the actual key out of source files. Vite embeds it in the browser bundle for Web3Forms to accept client-side requests.
+2. On GitHub, go to **Settings → Secrets and variables → Actions → Variables → New repository variable**. Use `VITE_WEB3FORMS_ACCESS_KEY` as the name and the form key as its value. After approval, run the **Deploy portfolio to GitHub Pages** workflow to build the site with the variable.
+3. Once a real delivery test is approved, verify that the message reaches the configured address and that replies go to the sender. The UI shows success only when Web3Forms returns a successful HTTP status and explicitly confirms success in JSON.
 
-[Formspree JavaScript submission documentation](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax)
+Marriet confirmed that a submission from the local contact form reached Gmail on 6 December 2026. A separate delivery test from the published form remains to be done.
+
+The form uses Web3Forms’ built-in spam filtering and a hidden honeypot. The honeypot is a basic check that preserves the current form layout.
+
+[Web3Forms API reference](https://docs.web3forms.com/getting-started/api-reference) · [Web3Forms spam protection](https://docs.web3forms.com/getting-started/customizations/spam-protection) · [GitHub Actions repository variables](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)
 
 ## GitHub Pages release
 
@@ -63,7 +66,7 @@ The submit button stays disabled when there is no endpoint. The page provides an
 
 ## Known limitations and release checks
 
-The public URL is approved and the new site awaits publication. Both CV PDFs reflect March 2027 availability and February 2027 training completion. The contact form uses the email fallback while Formspree verification is pending. Sophie Bluel’s full demo requires its backend. Nina Carducci’s optimised public release and 724events’ test run and links still need confirmation. Validate hosted metadata, keyboard and screen-reader behaviour, accessibility with WAVE, and performance on the deployed version before submission.
+The portfolio is published on GitHub Pages. Both CV PDFs reflect March 2027 availability and February 2027 training completion. The contact form uses the email fallback until the Web3Forms key is configured at build time. Sophie Bluel’s full demo requires its backend. Nina Carducci’s optimised public release and 724events’ test run and links still need confirmation. Validate hosted metadata, keyboard and screen-reader behaviour, accessibility with WAVE, and performance on the deployed version before submission.
 
 ## Credits and AI assistance
 
