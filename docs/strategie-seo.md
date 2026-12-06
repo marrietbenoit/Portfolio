@@ -64,7 +64,18 @@ Mesures sur l’accueil de la prévisualisation de production locale le 6 décem
 | Mobile | 100 | 100 | 100 | 100 |
 | Ordinateur | 100 | 100 | 100 | 100 |
 
-Les mesures sur le site public restent à effectuer après publication. Ces scores concernent la seule page d’accueil et ne valent pas validation WCAG.
+Les scores locaux concernent la seule page d’accueil et ne valent pas validation WCAG.
+
+### Site public
+
+Mesures du 6 décembre 2026 sur la [page d’accueil publiée](https://marrietbenoit.github.io/Portfolio/), après le [déploiement de la correction d’URL](https://github.com/marrietbenoit/Portfolio/actions/runs/47679892832). Lighthouse 13.7.0, une exécution par profil.
+
+| Profil | Performance | Accessibilité | Bonnes pratiques | SEO | Rapport |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Mobile | 100 | 100 | 100 | 100 | [Ouvrir le rapport](audits/2026-12-06-lighthouse-mobile.html) |
+| Ordinateur | 100 | 100 | 100 | 100 | [Ouvrir le rapport](audits/2026-12-06-lighthouse-desktop.html) |
+
+Lighthouse signale encore des pistes sur le JavaScript inutilisé, la mise en cache, la livraison des images et les ressources bloquant le rendu. Le décalage de mise en page cumulé (CLS) mesuré sur mobile est de 0,045.
 
 ## Vérification de la prévisualisation
 
