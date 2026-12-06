@@ -4,7 +4,7 @@ A bilingual portfolio created for the OpenClassrooms Web Integration qualificati
 
 Marriet’s training is due to finish in February 2027. She is available from March 2027 for a junior front-end or web integration role, a permanent or fixed-term contract, or a Bac+4 apprenticeship if the training schedule permits. She is targeting Loire-Atlantique, Nantes and Angers and is open to remote or hybrid work. French and English are her native languages. She is developing her React skills and wants to learn WordPress and other CMS platforms.
 
-[GitHub repository](https://github.com/marrietbenoit/portfolio) · [Approved portfolio URL](https://marrietbenoit.github.io/portfolio/)
+[GitHub repository](https://github.com/marrietbenoit/Portfolio) · [Approved portfolio URL](https://marrietbenoit.github.io/Portfolio/)
 
 ## Stack and design
 
@@ -39,7 +39,7 @@ Use Node.js 22 and npm.
 
 The entry HTML contains French metadata, Open Graph and X card tags, and Person structured data. React updates the browser title, description and language for the current route. HashRouter sends all routes through the same static HTML, which allows direct project links and refreshes on Pages with no server rewrite. Hash views share one indexable entry and one social preview.
 
-The canonical URL and Open Graph URL point to the approved entry page. The social card is served from `public/portfolio-social.png`. The sitemap lists the entry page only and excludes fragment routes. Search engines look for `robots.txt` at the origin root, so submit the [sitemap](https://marrietbenoit.github.io/portfolio/sitemap.xml) directly if root-level discovery is unavailable.
+The canonical URL and Open Graph URL point to the approved entry page. The social card is served from `public/portfolio-social.png`. The sitemap lists the entry page only and excludes fragment routes. Search engines look for `robots.txt` at the origin root, so submit the [sitemap](https://marrietbenoit.github.io/Portfolio/sitemap.xml) directly if root-level discovery is unavailable.
 
 ## Contact form
 

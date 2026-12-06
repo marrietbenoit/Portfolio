@@ -46,7 +46,7 @@ Le contenu bilingue associe chaque terme à un rôle, à une compétence ou à u
 
 Le routeur conserve les fragments pour que les liens directs fonctionnent sur GitHub Pages à partir d’un seul document. Les titres des vues dans le navigateur ne rendent pas les routes à fragment indexables ou partageables individuellement avec des aperçus distincts. La page d’entrée est la cible SEO de cette version.
 
-L’URL canonique et les balises de partage utilisent la [page d’entrée approuvée](https://marrietbenoit.github.io/portfolio/). Le visuel social et le sitemap ont des URL absolues. Le sitemap contient uniquement la page d’entrée. Le fichier `robots.txt` du projet référence ce sitemap, mais les robots consultent le fichier à la racine de l’hôte. Après publication, le sitemap peut être soumis directement si nécessaire.
+L’URL canonique et les balises de partage utilisent la [page d’entrée approuvée](https://marrietbenoit.github.io/Portfolio/). Le visuel social et le sitemap ont des URL absolues. Le sitemap contient uniquement la page d’entrée. Le fichier `robots.txt` du projet référence ce sitemap, mais les robots consultent le fichier à la racine de l’hôte. Après publication, le sitemap peut être soumis directement si nécessaire.
 
 ## Méthode de validation finale
 
