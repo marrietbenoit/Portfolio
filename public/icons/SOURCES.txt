@@ -1,0 +1,7 @@
+Technology, GitHub and LinkedIn brand SVGs from Devicon v2.16.0.
+https://github.com/devicons/devicon/tree/v2.16.0/icons
+See DEVICON-LICENSE.txt. Brand marks retain their respective owners' rights.
+
+Mail SVG from Lucide 0.468.0.
+https://github.com/lucide-icons/lucide/blob/0.468.0/icons/mail.svg
+See LUCIDE-LICENSE.txt.
