@@ -77,10 +77,27 @@ Mesures du 6 décembre 2026 sur la [page d’accueil publiée](https://marrietbe
 
 Lighthouse signale encore des pistes sur le JavaScript inutilisé, la mise en cache, la livraison des images et les ressources bloquant le rendu. Le décalage de mise en page cumulé (CLS) mesuré sur mobile est de 0,045.
 
-## Vérification de la prévisualisation
+## Vérification de la prévisualisation initiale
 
 - Compilation de production réussie sans avertissement, y compris après un `npm ci` dans une copie temporaire. Les 36 captures et les deux CV ont été comparés aux fichiers originaux. Les deux boutons de téléchargement ont aussi livré les PDF d’origine dans Chrome.
 - Chrome à 1280, 834 et 390 px, sur un sous-chemin simulant GitHub Pages. Contrôles de navigation, des six sections des neuf projets, du filtre React, des galeries, de la langue, des métadonnées, des deux fichiers PDF, des polices et icônes locales, du clavier et de l’absence de débordement horizontal.
 - Axe-core n’a signalé aucune violation sur les vues échantillonnées après correction du nom accessible du sélecteur de langue et de la redondance entre légendes et textes alternatifs des miniatures. La description reste accessible dans le bouton et dans l’image de la visionneuse.
-- Formulaire sans service, envoi désactivé et lien email présent. Une compilation temporaire séparée a permis de tester la validation, les doublons et les retours bilingues avec des réponses simulées dans Chrome, sans appel réseau.
-- Restent à valider sur la version finale destinée au public la lecture au lecteur d’écran, le zoom à 200 %, WAVE, les URL de projets encore incertaines, les aperçus sociaux et, après autorisation, la réception du formulaire.
+- Avant l’intégration de Web3Forms, l’envoi était désactivé et le lien email présent. Une compilation temporaire séparée a permis de tester la validation, les doublons et les retours bilingues avec des réponses simulées dans Chrome, sans appel réseau.
+- Restent à valider manuellement la lecture au lecteur d’écran, le zoom à 200 %, WAVE, les aperçus sociaux et la réception d’un message envoyé depuis le site public.
+
+## Validation après activation de Web3Forms
+
+Le [déploiement GitHub Pages](https://github.com/marrietbenoit/Portfolio/actions/runs/47682238578) a publié le commit `2ecc53a`. Chrome confirme que l’envoi est activé dans les deux langues, avec quatre champs obligatoires, un champ email et un lien de secours. Marriet a confirmé la réception dans Gmail d’un message envoyé depuis la version locale. La réception depuis le site public reste à tester. Aucun message n’a été envoyé pendant la vérification publique.
+
+Les huit liens vers des dépôts de projets et les cinq liens vers des démonstrations ont répondu avec le statut HTTP 200. Le backend public de Sophie Bluel, la version optimisée publiée de Nina Carducci et les liens de 724events restent à confirmer.
+
+Audits du 6 décembre 2026 avec Lighthouse 13.7.0 sur le site public. Une exécution par page et par profil, dans la langue par défaut.
+
+| Page | Profil | Performance | Accessibilité | Bonnes pratiques | SEO | Rapport |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Accueil | Mobile | 100 | 100 | 100 | 100 | [Rapport](audits/2026-12-06-web3forms-home-mobile.html) |
+| Accueil | Ordinateur | 100 | 100 | 100 | 100 | [Rapport](audits/2026-12-06-web3forms-home-desktop.html) |
+| Contact | Mobile | 100 | 100 | 100 | 100 | [Rapport](audits/2026-12-06-web3forms-contact-mobile.html) |
+| Contact | Ordinateur | 100 | 100 | 100 | 100 | [Rapport](audits/2026-12-06-web3forms-contact-desktop.html) |
+
+Lighthouse relève des pistes d’optimisation sur le JavaScript inutilisé, la mise en cache et les ressources bloquant le rendu. L’audit de l’accueil relève aussi la taille des images. Ces mesures ne constituent ni un test de livraison du formulaire ni une validation WCAG.

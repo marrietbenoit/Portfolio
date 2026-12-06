@@ -49,7 +49,7 @@ The form sends the name, email, subject and message to Web3Forms. The submit but
 2. On GitHub, go to **Settings → Secrets and variables → Actions → Variables → New repository variable**. Use `VITE_WEB3FORMS_ACCESS_KEY` as the name and the form key as its value. After approval, run the **Deploy portfolio to GitHub Pages** workflow to build the site with the variable.
 3. Once a real delivery test is approved, verify that the message reaches the configured address and that replies go to the sender. The UI shows success only when Web3Forms returns a successful HTTP status and explicitly confirms success in JSON.
 
-Marriet confirmed that a submission from the local contact form reached Gmail on 6 December 2026. A separate delivery test from the published form remains to be done.
+Marriet confirmed that a submission from the local contact form reached Gmail on 6 December 2026. The [Pages deployment](https://github.com/marrietbenoit/Portfolio/actions/runs/47682238578) was then verified in Chrome. The French and English contact views both have an enabled submit button, four required fields, email validation and the email fallback. Inbox delivery from the published form remains to be tested.
 
 The form uses Web3Forms’ built-in spam filtering and a hidden honeypot. The honeypot is a basic check that preserves the current form layout.
 
@@ -64,9 +64,13 @@ The form uses Web3Forms’ built-in spam filtering and a hidden honeypot. The ho
 
 [Static deployment guide for Vite](https://vite.dev/guide/static-deploy)
 
+## Live verification
+
+After the Web3Forms deployment, Lighthouse 13.7.0 measured 100 in performance, accessibility, best practices and SEO on the live homepage and Contact view in desktop and mobile runs. See the [audit reports](docs/audits/) and [SEO verification notes](docs/strategie-seo.md).
+
 ## Known limitations and release checks
 
-The portfolio is published on GitHub Pages. Both CV PDFs reflect March 2027 availability and February 2027 training completion. The contact form uses the email fallback until the Web3Forms key is configured at build time. Sophie Bluel’s full demo requires its backend. Nina Carducci’s optimised public release and 724events’ test run and links still need confirmation. Validate hosted metadata, keyboard and screen-reader behaviour, accessibility with WAVE, and performance on the deployed version before submission.
+The portfolio is published on GitHub Pages. Both CV PDFs reflect March 2027 availability and February 2027 training completion. The live site uses Web3Forms, with an email link available as a fallback. Sophie Bluel’s full demo requires its backend. Nina Carducci’s optimised public release and 724events’ test run and links still need confirmation. Validate hosted metadata, keyboard and screen-reader behaviour, accessibility with WAVE, and performance on the deployed version before submission.
 
 ## Credits and AI assistance
 
